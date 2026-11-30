@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,9 +9,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    
-    <!-- Lenis Smooth Scroll CDN -->
-    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -43,35 +40,38 @@
             overflow-x: hidden;
         }
 
+        /* Default Theme: Tactile Off-White & Monokrom Styleguide */
         body {
-            background-color: #040508;
-            color: #94a3b8;
+            background-color: #F4F3EF;
+            color: #4A4A46;
             overflow-x: hidden;
-            transition: background-color 0.4s ease, color 0.4s ease;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        html.dark body {
+            background-color: #141514;
+            color: #B4B3AE;
         }
 
-        /* iOS 26 Specular Liquid Glass */
+        /* Tactile Soft-3D Surface & Elevation Cards */
         .glass, .liquid-glass {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
-            backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: linear-gradient(145deg, #FAFAF8 0%, #EFEEEA 100%);
+            border: 1px solid #DFDDD7;
             box-shadow: 
-                inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.35),
-                inset 0 -1px 1px 0 rgba(255, 255, 255, 0.04),
-                0 16px 36px -10px rgba(0, 0, 0, 0.6);
+                0 6px 14px -3px rgba(43, 43, 41, 0.08),
+                0 2px 4px -1px rgba(43, 43, 41, 0.05),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+                inset 0 -1.5px 2px rgba(43, 43, 41, 0.05);
             position: relative;
         }
 
         .glass-card, .liquid-glass-card {
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.015) 100%);
-            backdrop-filter: blur(24px) saturate(190%);
-            -webkit-backdrop-filter: blur(24px) saturate(190%);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: linear-gradient(155deg, #FCFBF9 0%, #F1F0EC 100%);
+            border: 1px solid #DCDAD3;
             box-shadow: 
-                inset 0 1.5px 2.5px 0 rgba(255, 255, 255, 0.38),
-                inset 0 -1px 1px 0 rgba(255, 255, 255, 0.02),
-                0 25px 60px -15px rgba(0, 0, 0, 0.75);
+                0 14px 28px -8px rgba(43, 43, 41, 0.1),
+                0 4px 10px -2px rgba(43, 43, 41, 0.06),
+                inset 0 2px 1.5px rgba(255, 255, 255, 1),
+                inset 0 -2px 3px rgba(43, 43, 41, 0.05);
             position: relative;
         }
 
@@ -83,79 +83,81 @@
             padding: 1px;
             background: linear-gradient(
                 135deg,
-                rgba(255, 255, 255, 0.55) 0%,
-                rgba(255, 255, 255, 0.2) 30%,
-                rgba(255, 255, 255, 0.03) 60%,
-                rgba(255, 255, 255, 0.25) 100%
+                rgba(255, 255, 255, 0.9) 0%,
+                rgba(255, 255, 255, 0.35) 50%,
+                rgba(43, 43, 41, 0.06) 100%
             );
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
             mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
             -webkit-mask-composite: xor;
             mask-composite: exclude;
             pointer-events: none;
-            opacity: 0.75;
-            transition: opacity 0.4s ease;
+            opacity: 0.9;
         }
 
-        .glass:hover::before, .glass-card:hover::before, 
-        .liquid-glass:hover::before, .liquid-glass-card:hover::before {
-            opacity: 1;
-        }
-
+        /* Neutral Stone Status & Chips */
         .liquid-pill {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25);
+            background: linear-gradient(145deg, #EAE8E3 0%, #DCD9D2 100%);
+            border: 1px solid #C8C5BD;
+            color: #2B2B29 !important;
+            box-shadow: 
+                0 3px 8px -2px rgba(43, 43, 41, 0.1),
+                inset 0 1px 1px rgba(255, 255, 255, 0.85),
+                inset 0 -1px 1.5px rgba(43, 43, 41, 0.06);
         }
 
+        /* Primary Charcoal Pill Button with Soft Focus Ring on Hover */
         .liquid-btn-primary {
-            background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
-            color: #050507;
-            border: 1px solid rgba(255, 255, 255, 0.9);
+            background: linear-gradient(145deg, #3A3A37 0%, #242422 100%);
+            color: #FAF9F6 !important;
+            border: 1px solid #1C1C1A;
             box-shadow: 
-                inset 0 1.5px 1px rgba(255, 255, 255, 1),
-                0 10px 30px -5px rgba(255, 255, 255, 0.25),
-                0 4px 12px rgba(0, 0, 0, 0.3);
+                0 8px 18px -4px rgba(43, 43, 41, 0.3),
+                0 3px 6px -1px rgba(43, 43, 41, 0.12),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.2),
+                inset 0 -2px 2px rgba(0, 0, 0, 0.25);
         }
         .liquid-btn-primary:hover {
-            background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 100%);
+            background: linear-gradient(145deg, #474743 0%, #2D2D2B 100%);
             box-shadow: 
-                inset 0 1.5px 1px rgba(255, 255, 255, 1),
-                0 14px 36px -4px rgba(255, 255, 255, 0.35);
+                0 0 0 4px rgba(43, 43, 41, 0.16),
+                0 10px 22px -4px rgba(43, 43, 41, 0.35),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.25);
         }
 
+        /* Secondary Tactile Stone Button */
         .liquid-btn-secondary {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: linear-gradient(145deg, #F9F8F5 0%, #E7E5DF 100%);
+            border: 1px solid #D3D0C8;
+            color: #2B2B29 !important;
             box-shadow: 
-                inset 0 1px 1px rgba(255, 255, 255, 0.2),
-                0 8px 24px -6px rgba(0, 0, 0, 0.4);
+                0 6px 14px -3px rgba(43, 43, 41, 0.08),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+                inset 0 -1.5px 2px rgba(43, 43, 41, 0.06);
         }
         .liquid-btn-secondary:hover {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.06) 100%);
-            border-color: rgba(255, 255, 255, 0.3);
+            background: linear-gradient(145deg, #FFFFFF 0%, #ECEAE4 100%);
+            border-color: #B5B2A9;
+            box-shadow: 
+                0 0 0 3px rgba(43, 43, 41, 0.1),
+                0 8px 18px -4px rgba(43, 43, 41, 0.12);
         }
 
-        /* Subtle Ambient Glow Blobs - Optimized for Zero Scroll Stutter */
+        /* Subtle Ambient Warm Stone Glow Blobs */
         .ambient-glow {
             position: absolute;
             pointer-events: none;
             z-index: 0;
             contain: strict;
-            opacity: 0.3;
+            opacity: 0.55;
             transform: translateZ(0);
-            will-change: opacity;
             border-radius: 50%;
         }
 
         .ambient-glow-1 {
             width: 46vw;
             height: 46vw;
-            background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(148, 163, 184, 0.05) 45%, transparent 70%);
+            background: radial-gradient(circle, rgba(214, 211, 203, 0.32) 0%, rgba(232, 230, 224, 0.1) 45%, transparent 70%);
             top: -6%;
             left: -8%;
         }
@@ -163,7 +165,7 @@
         .ambient-glow-2 {
             width: 48vw;
             height: 48vw;
-            background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, rgba(100, 116, 139, 0.04) 45%, transparent 70%);
+            background: radial-gradient(circle, rgba(208, 205, 197, 0.28) 0%, rgba(224, 222, 215, 0.08) 45%, transparent 70%);
             bottom: 8%;
             right: -8%;
         }
@@ -172,9 +174,9 @@
             position: fixed;
             top: 0;
             left: 0;
-            height: 2.5px;
-            background: linear-gradient(90deg, rgba(255, 255, 255, 0.3), #ffffff, rgba(255, 255, 255, 0.8));
-            box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+            height: 3px;
+            background: linear-gradient(90deg, #5C5B57, #2B2B29, #767570);
+            box-shadow: 0 0 8px rgba(43, 43, 41, 0.35);
             width: 0%;
             z-index: 100;
             transition: width 0.05s linear;
@@ -183,9 +185,9 @@
 
         .reveal {
             opacity: 0;
-            transform: translate3d(0, 28px, 0);
-            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-                        transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translate3d(0, 14px, 0);
+            transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
             will-change: opacity, transform;
         }
         .reveal.active {
@@ -195,29 +197,38 @@
 
         .reveal-stagger > * {
             opacity: 0;
-            transform: translate3d(0, 18px, 0);
-            transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-                        transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translate3d(0, 10px, 0);
+            transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .reveal.active .reveal-stagger > *:nth-child(1) { transition-delay: 0.04s; opacity: 1; transform: translate3d(0,0,0); }
-        .reveal.active .reveal-stagger > *:nth-child(2) { transition-delay: 0.08s; opacity: 1; transform: translate3d(0,0,0); }
-        .reveal.active .reveal-stagger > *:nth-child(3) { transition-delay: 0.12s; opacity: 1; transform: translate3d(0,0,0); }
-        .reveal.active .reveal-stagger > *:nth-child(4) { transition-delay: 0.16s; opacity: 1; transform: translate3d(0,0,0); }
-        .reveal.active .reveal-stagger > *:nth-child(5) { transition-delay: 0.20s; opacity: 1; transform: translate3d(0,0,0); }
-        .reveal.active .reveal-stagger > *:nth-child(6) { transition-delay: 0.24s; opacity: 1; transform: translate3d(0,0,0); }
-        .reveal.active .reveal-stagger > *:nth-child(7) { transition-delay: 0.28s; opacity: 1; transform: translate3d(0,0,0); }
-        .reveal.active .reveal-stagger > *:nth-child(8) { transition-delay: 0.32s; opacity: 1; transform: translate3d(0,0,0); }
-        .reveal.active .reveal-stagger > *:nth-child(9) { transition-delay: 0.36s; opacity: 1; transform: translate3d(0,0,0); }
+        .reveal.active .reveal-stagger > *:nth-child(1) { transition-delay: 0.015s; opacity: 1; transform: translate3d(0,0,0); }
+        .reveal.active .reveal-stagger > *:nth-child(2) { transition-delay: 0.03s; opacity: 1; transform: translate3d(0,0,0); }
+        .reveal.active .reveal-stagger > *:nth-child(3) { transition-delay: 0.045s; opacity: 1; transform: translate3d(0,0,0); }
+        .reveal.active .reveal-stagger > *:nth-child(4) { transition-delay: 0.06s; opacity: 1; transform: translate3d(0,0,0); }
+        .reveal.active .reveal-stagger > *:nth-child(5) { transition-delay: 0.075s; opacity: 1; transform: translate3d(0,0,0); }
+        .reveal.active .reveal-stagger > *:nth-child(6) { transition-delay: 0.09s; opacity: 1; transform: translate3d(0,0,0); }
+        .reveal.active .reveal-stagger > *:nth-child(7) { transition-delay: 0.105s; opacity: 1; transform: translate3d(0,0,0); }
+        .reveal.active .reveal-stagger > *:nth-child(8) { transition-delay: 0.12s; opacity: 1; transform: translate3d(0,0,0); }
+        .reveal.active .reveal-stagger > *:nth-child(9) { transition-delay: 0.135s; opacity: 1; transform: translate3d(0,0,0); }
+        .reveal.active .reveal-stagger > *:nth-child(10) { transition-delay: 0.15s; opacity: 1; transform: translate3d(0,0,0); }
+        .reveal.active .reveal-stagger > *:nth-child(11) { transition-delay: 0.165s; opacity: 1; transform: translate3d(0,0,0); }
+        .reveal.active .reveal-stagger > *:nth-child(12) { transition-delay: 0.18s; opacity: 1; transform: translate3d(0,0,0); }
+        .reveal.active .reveal-stagger > *:nth-child(13) { transition-delay: 0.195s; opacity: 1; transform: translate3d(0,0,0); }
+        .reveal.active .reveal-stagger > *:nth-child(14) { transition-delay: 0.21s; opacity: 1; transform: translate3d(0,0,0); }
+        .reveal.active .reveal-stagger > *:nth-child(15) { transition-delay: 0.225s; opacity: 1; transform: translate3d(0,0,0); }
+        .reveal.active .reveal-stagger > *:nth-child(16) { transition-delay: 0.24s; opacity: 1; transform: translate3d(0,0,0); }
 
-        /* 3D Bilateral Coverflow Stage (Cards strictly bounded within container frame) */
+        /* 3D Bilateral Coverflow Stage (Recessed Tactile Well) */
         .coverflow-stage {
             perspective: 1200px;
             perspective-origin: 50% 50%;
             overflow: hidden;
             border-radius: 1.25rem;
-            background: rgba(0, 0, 0, 0.25);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
+            background: #EAE8E3;
+            border: 1px solid #D7D4CC;
+            box-shadow: 
+                inset 0 3px 8px rgba(43, 43, 41, 0.08),
+                inset 0 -1px 2px rgba(255, 255, 255, 0.8);
             padding: 0.75rem 0.5rem;
         }
 
@@ -242,14 +253,16 @@
             max-width: 310px;
             aspect-ratio: 16 / 9;
             transform-origin: center center;
-            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-                        opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-                        box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+                        opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1);
             user-select: none;
             cursor: pointer;
             will-change: transform, opacity;
             border-radius: 1rem;
             transform: translate3d(-50%, -50%, 0);
+            background: #FCFBF9;
+            border: 1px solid #D6D3CB;
         }
 
         .window-dot {
@@ -257,19 +270,19 @@
             height: 8.5px;
             border-radius: 9999px;
             display: inline-block;
-            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6);
         }
 
         .blinking-cursor {
             display: inline-block;
-            width: 2.5px;
-            height: 1.1em;
-            background: #ffffff;
+            width: 3px;
+            height: 1.05em;
+            background: #2B2B29;
             margin-left: 6px;
             vertical-align: -0.15em;
             animation: cursorBlink 1s steps(2, start) infinite;
             border-radius: 2px;
-            box-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 6px rgba(43, 43, 41, 0.35);
         }
 
         @keyframes cursorBlink {
@@ -277,116 +290,208 @@
             50% { opacity: 0; }
         }
 
+        /* Navigation Pill Tabs (Inspired by Styleguide Tabs) */
         .nav-link {
             position: relative;
-            transition: color 0.25s ease;
+            color: #63625E;
+            padding: 0.35rem 0.75rem;
+            border-radius: 9999px;
+            transition: all 0.2s ease;
+        }
+        .nav-link:hover {
+            color: #2B2B29;
         }
         .nav-link.active-link {
-            color: #ffffff !important;
-            font-weight: 600;
-        }
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 50%;
-            transform: translateX(-50%) scaleX(0);
-            width: 14px;
-            height: 2px;
-            background: #ffffff;
-            border-radius: 9999px;
-            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-            box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
-        }
-        .nav-link.active-link::after {
-            transform: translateX(-50%) scaleX(1);
+            background: linear-gradient(145deg, #3A3A37 0%, #242422 100%);
+            color: #FAF9F6 !important;
+            font-weight: 700;
+            box-shadow: 
+                0 2px 6px rgba(43, 43, 41, 0.25),
+                inset 0 1px 1px rgba(255, 255, 255, 0.2);
         }
 
-        /* Light Mode Styling */
-        html.light body {
-            background-color: #f8fafc;
-            color: #475569;
-        }
-        html.light .glass, html.light .liquid-glass {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 250, 252, 0.8) 100%);
-            border: 1px solid rgba(0, 0, 0, 0.08);
-            box-shadow: 
-                inset 0 1.5px 2px 0 rgba(255, 255, 255, 1),
-                0 16px 35px -10px rgba(15, 23, 42, 0.06);
-        }
-        html.light .coverflow-stage {
-            background: rgba(0, 0, 0, 0.03);
-            border-color: rgba(0, 0, 0, 0.08);
-            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.04);
-        }
-        html.light .glass-card, html.light .liquid-glass-card {
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(241, 245, 249, 0.88) 100%);
-            border: 1px solid rgba(0, 0, 0, 0.08);
-            box-shadow: 
-                inset 0 1.5px 2px 0 rgba(255, 255, 255, 1),
-                0 25px 50px -15px rgba(15, 23, 42, 0.08);
-        }
-        html.light .nav-link { color: #64748b; }
-        html.light .nav-link:hover { color: #0f172a; }
-        html.light .nav-link.active-link { color: #0f172a !important; }
-        html.light .nav-link::after {
-            background: #0f172a;
-            box-shadow: 0 0 8px rgba(15, 23, 42, 0.4);
-        }
-        html.light #themeToggleBtn { color: #475569; }
-        html.light #themeToggleBtn:hover {
-            color: #0f172a;
-            background: rgba(0, 0, 0, 0.06);
-        }
-        html.light .blinking-cursor { background: #0f172a; }
-        html.light h1, html.light h2, html.light h3, html.light h4, html.light h5 {
-            color: #0f172a !important;
-            -webkit-text-fill-color: #0f172a !important;
+        /* Default Off-White Styleguide Typography & Surface Overrides */
+        h1, h2, h3, h4, h5 {
+            color: #2B2B29 !important;
+            -webkit-text-fill-color: #2B2B29 !important;
             background: none !important;
         }
-        html.light .liquid-btn-primary {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
-            color: #ffffff !important;
-            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.25) !important;
+        p, .text-slate-300 {
+            color: #4A4A46 !important;
         }
-        html.light .liquid-btn-secondary {
-            background: rgba(0, 0, 0, 0.04) !important;
-            border-color: rgba(0, 0, 0, 0.1) !important;
-            color: #0f172a !important;
+        .text-slate-400, .text-slate-500 {
+            color: #767570 !important;
         }
-        html.light .status-pill {
-            background: rgba(255, 255, 255, 0.85) !important;
-            border-color: rgba(0, 0, 0, 0.1) !important;
-            color: #334155 !important;
+        .text-emerald-400 {
+            color: #2B2B29 !important;
         }
-        html.light #modalContent, html.light #cvModalContent {
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.94) 100%) !important;
-            border-color: rgba(0, 0, 0, 0.1) !important;
-            box-shadow: 0 30px 60px -15px rgba(15, 23, 42, 0.18) !important;
+        section, footer {
+            border-color: #DFDDD6 !important;
         }
-        html.light #modalContent h3, html.light #cvModalContent h3,
-        html.light #modalContent p.text-white, html.light #cvModalContent p.text-white {
-            color: #0f172a !important;
+        .border-slate-700\/40, .border-slate-700\/30, .border-slate-800\/40 {
+            border-color: #DFDDD6 !important;
         }
-        html.light .coverflow-card {
-            background: #ffffff;
-            border-color: rgba(0, 0, 0, 0.08);
+        #themeToggleBtn {
+            color: #5C5B57;
         }
-        html.light .coverflow-card .bg-black\/60 {
-            background: rgba(241, 245, 249, 0.9) !important;
-            border-color: rgba(0, 0, 0, 0.06) !important;
+        #themeToggleBtn:hover {
+            color: #2B2B29;
+            background: rgba(43, 43, 41, 0.06);
         }
-        html.light .coverflow-card .text-zinc-400 { color: #475569 !important; }
-        html.light p,
-        html.light .text-slate-300 { color: #334155 !important; }
-        html.light .text-slate-400 { color: #64748b !important; }
-        html.light #workDesc, html.light #certDesc { color: #475569 !important; }
-        html.light #workLink { color: #334155 !important; }
-        html.light #workLink:hover { color: #0f172a !important; }
-        html.light .deck-nav-btn {
-            color: #0f172a !important;
-            border-color: rgba(0, 0, 0, 0.12) !important;
-            background: rgba(255, 255, 255, 0.85) !important;
+        .status-pill {
+            background: linear-gradient(145deg, #FCFBF9 0%, #EFECE6 100%) !important;
+            border: 1px solid #D8D5CD !important;
+            color: #3A3A37 !important;
+            box-shadow: 0 4px 10px -2px rgba(43, 43, 41, 0.06), inset 0 1px 1px #FFFFFF !important;
+        }
+        #modalContent, #cvModalContent {
+            background: linear-gradient(155deg, #FCFBF9 0%, #F1F0EC 100%) !important;
+            border-color: #D5D2CA !important;
+            box-shadow: 0 28px 56px -12px rgba(43, 43, 41, 0.22), inset 0 2px 1px #FFFFFF !important;
+        }
+        #modalContent p.text-white, #cvModalContent p.text-white,
+        #modalContent .text-white, #cvModalContent .text-white {
+            color: #2B2B29 !important;
+        }
+        .coverflow-card .bg-black\/60 {
+            background: #F3F2EE !important;
+            border-color: #DFDDD6 !important;
+        }
+        .coverflow-card .from-\[\#121824\] {
+            background: linear-gradient(145deg, #FCFBF9 0%, #EFECE6 100%) !important;
+        }
+        .coverflow-card .text-slate-200 {
+            color: #2B2B29 !important;
+        }
+        .coverflow-card .cert-icon {
+            color: #2B2B29;
+        }
+        .deck-nav-btn {
+            color: #2B2B29 !important;
+            border-color: #D4D1C9 !important;
+            background: linear-gradient(145deg, #FCFBF9 0%, #ECEAE4 100%) !important;
+        }
+        .deck-nav-btn:hover {
+            border-color: #8C8A83 !important;
+            box-shadow: 0 0 0 3px rgba(43, 43, 41, 0.1) !important;
+        }
+        #workLink {
+            color: #2B2B29 !important;
+            font-weight: 600;
+        }
+        #workLink:hover {
+            color: #5C5B57 !important;
+        }
+
+        /* Optional Dark Mode Toggle Support */
+        html.dark body {
+            background-color: #141514;
+            color: #B4B3AE;
+        }
+        html.dark h1, html.dark h2, html.dark h3, html.dark h4, html.dark h5 {
+            color: #F4F3EF !important;
+            -webkit-text-fill-color: #F4F3EF !important;
+        }
+        html.dark p, html.dark .text-slate-300 {
+            color: #C7C6C0 !important;
+        }
+        html.dark .text-slate-400, html.dark .text-slate-500 {
+            color: #8E8D88 !important;
+        }
+        html.dark .glass, html.dark .liquid-glass {
+            background: linear-gradient(145deg, #212321 0%, #191B19 100%);
+            border-color: #2E312E;
+            box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+        }
+        html.dark .glass-card, html.dark .liquid-glass-card {
+            background: linear-gradient(155deg, #1E201E 0%, #171817 100%);
+            border-color: #2B2E2B;
+            box-shadow: 0 18px 36px -10px rgba(0, 0, 0, 0.65), inset 0 1.5px 1px rgba(255, 255, 255, 0.08);
+        }
+        html.dark .glass::before, html.dark .glass-card::before,
+        html.dark .liquid-glass::before, html.dark .liquid-glass-card::before {
+            opacity: 0.15;
+        }
+        html.dark .coverflow-stage {
+            background: #111211;
+            border-color: #2A2C2A;
+            box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.6);
+        }
+        html.dark .coverflow-card {
+            background: #1C1E1C;
+            border-color: #2E312E;
+        }
+        html.dark .coverflow-card .bg-black\/60 {
+            background: #151715 !important;
+            border-color: #2A2C2A !important;
+        }
+        html.dark .coverflow-card .from-\[\#121824\] {
+            background: linear-gradient(145deg, #222522 0%, #181A18 100%) !important;
+        }
+        html.dark .coverflow-card .text-slate-200 {
+            color: #F4F3EF !important;
+        }
+        html.dark .coverflow-card .cert-icon {
+            color: #F4F3EF !important;
+        }
+        html.dark .liquid-btn-secondary {
+            background: linear-gradient(145deg, #242624 0%, #1B1D1B 100%);
+            border-color: #323532;
+            color: #F4F3EF !important;
+        }
+        html.dark .liquid-btn-secondary:hover {
+            background: linear-gradient(145deg, #2D302D 0%, #222422 100%);
+            border-color: #4A4E4A;
+        }
+        html.dark .status-pill {
+            background: #1F211F !important;
+            border-color: #303330 !important;
+            color: #D6D5CF !important;
+        }
+        html.dark .nav-link { color: #9C9B96; }
+        html.dark .nav-link:hover { color: #F4F3EF; }
+        html.dark section, html.dark footer,
+        html.dark .border-slate-700\/40, html.dark .border-slate-700\/30, html.dark .border-slate-800\/40 {
+            border-color: #2A2C2A !important;
+        }
+        html.dark #modalContent, html.dark #cvModalContent {
+            background: linear-gradient(155deg, #212321 0%, #171817 100%) !important;
+            border-color: #323532 !important;
+        }
+        html.dark #modalContent .text-white, html.dark #cvModalContent .text-white {
+            color: #F4F3EF !important;
+        }
+        html.dark .deck-nav-btn {
+            background: #212321 !important;
+            border-color: #323532 !important;
+            color: #F4F3EF !important;
+        }
+        html.dark #workLink, html.dark .text-emerald-400 {
+            color: #E2E1DC !important;
+        }
+        html.dark .blinking-cursor {
+            background: #F4F3EF;
+            box-shadow: 0 0 8px rgba(244, 243, 239, 0.6);
+        }
+        html.dark .liquid-pill {
+            background: linear-gradient(145deg, #2D2F2D 0%, #222422 100%);
+            border-color: #3C3F3C;
+            color: #F4F3EF !important;
+            box-shadow: 0 3px 8px -2px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+        }
+        html.dark .liquid-btn-primary {
+            background: linear-gradient(145deg, #F4F3EF 0%, #DCDAD3 100%);
+            color: #1A1A18 !important;
+            border-color: #C9C7BF;
+            box-shadow: 0 8px 18px -4px rgba(0, 0, 0, 0.45), inset 0 1.5px 1px #FFFFFF;
+        }
+        html.dark .nav-link.active-link {
+            background: linear-gradient(145deg, #F4F3EF 0%, #DCDAD3 100%);
+            color: #1A1A18 !important;
+        }
+        html.dark #scrollProgressBar {
+            background: linear-gradient(90deg, #9C9B96, #F4F3EF, #B4B3AE);
+            box-shadow: 0 0 8px rgba(244, 243, 239, 0.35);
         }
 
         /* Custom Interactive Cursor */
@@ -397,8 +502,8 @@
         #cursorDot {
             width: 7px;
             height: 7px;
-            background: #ffffff;
-            box-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+            background: #2B2B29;
+            box-shadow: 0 0 6px rgba(43, 43, 41, 0.45);
             position: fixed;
             top: 0;
             left: 0;
@@ -409,12 +514,15 @@
             transition: opacity 0.25s ease;
             will-change: left, top;
         }
+        html.dark #cursorDot {
+            background: #F4F3EF;
+        }
 
         #cursorRing {
             width: 34px;
             height: 34px;
-            border: 1.5px solid rgba(255, 255, 255, 0.45);
-            background: rgba(255, 255, 255, 0.02);
+            border: 1.5px solid rgba(43, 43, 41, 0.35);
+            background: rgba(43, 43, 41, 0.04);
             backdrop-filter: blur(2px);
             position: fixed;
             top: 0;
@@ -433,23 +541,31 @@
             justify-content: center;
             will-change: left, top;
         }
+        html.dark #cursorRing {
+            border-color: rgba(244, 243, 239, 0.4);
+        }
         #cursorRing.cursor-hover {
             width: 52px;
             height: 52px;
-            border-color: rgba(255, 255, 255, 0.9);
-            background: rgba(255, 255, 255, 0.12);
-            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+            border-color: #2B2B29;
+            background: rgba(43, 43, 41, 0.1);
+            box-shadow: 0 0 16px rgba(43, 43, 41, 0.18);
+        }
+        html.dark #cursorRing.cursor-hover {
+            border-color: #F4F3EF;
+            background: rgba(244, 243, 239, 0.12);
         }
         #cursorRing.cursor-card {
             width: 68px;
             height: 68px;
-            background: #ffffff;
-            border-color: transparent;
-            box-shadow: 0 0 30px rgba(255, 255, 255, 0.4);
+            background: linear-gradient(145deg, #3A3A37 0%, #242422 100%);
+            border-color: #1C1C1A;
+            box-shadow: 0 8px 24px rgba(43, 43, 41, 0.35);
         }
         #cursorRing.cursor-card #cursorLabel {
             opacity: 1;
             transform: scale(1);
+            color: #FAF9F6;
         }
         #cursorDot.cursor-card { opacity: 0; }
         .cursor-hidden { opacity: 0 !important; }
@@ -465,9 +581,6 @@
 
     <!-- Scroll Progress Bar -->
     <div id="scrollProgressBar"></div>
-
-    <!-- Minimalist 3D Starfield Canvas (Three.js) -->
-    <canvas id="bgCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
     <!-- Subtle Ambient Lighting -->
     <div class="ambient-glow ambient-glow-1"></div>
@@ -507,16 +620,16 @@
                         <img 
                             src="1.png" 
                             alt="Rama Profile" 
-                            onerror="this.src='https://placehold.co/400x400/0f172a/ffffff?text=Rama+Arly'"
+                            onerror="this.onerror=null;this.src='https://placehold.co/400x400/0f172a/ffffff?text=Rama+Arly'"
                             class="w-full h-full rounded-full object-cover object-top shadow-xl group-hover:scale-[1.02] transition-all duration-500 ease-out bg-zinc-900"
                         >
                     </div>
-                    <span class="absolute bottom-2 right-2 w-3.5 h-3.5 bg-emerald-400 border-2 border-[#040508] rounded-full shadow-[0_0_8px_rgba(52,211,153,0.9)]" title="Available for roles"></span>
+                    <span class="absolute bottom-2 right-2 w-3.5 h-3.5 bg-[#2B2B29] dark:bg-[#F4F3EF] border-2 border-[#F4F3EF] dark:border-[#141514] rounded-full shadow-[0_0_8px_rgba(43,43,41,0.4)]" title="Available for roles"></span>
                 </div>
 
                 <!-- Status pill -->
                 <div class="status-pill inline-flex items-center gap-2 px-3.5 py-1 rounded-full liquid-pill text-slate-300 text-[11px] tracking-widest uppercase font-mono mb-5">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_6px_rgba(52,211,153,0.9)]"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-current animate-pulse"></span>
                     Available for projects & roles
                 </div>
 
@@ -550,81 +663,227 @@
         </section>
 
         <section id="about" class="py-24 px-5 border-t border-slate-800/40 relative">
-            <div class="max-w-5xl mx-auto reveal liquid-glass-card rounded-3xl p-7 sm:p-10 md:p-12">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-                    
-                    <!-- Bio Content -->
-                    <div class="lg:col-span-6">
-                        <span class="text-[11px] font-mono text-slate-400 uppercase tracking-widest block mb-2 font-medium">Background</span>
-                        <h2 class="text-3xl sm:text-4xl font-bold mb-5 text-white tracking-tight">About Me.</h2>
-                        <div class="text-slate-300 font-normal leading-relaxed space-y-3.5 text-sm sm:text-base">
-                            <p>
-                                Bachelor of Business Administration graduate from Diponegoro University, specializing in operational efficiency and digital marketing strategy. Proven experience in optimizing administrative governance and maintaining high-accuracy operational data during an internship at PT PLN PUSMANPRO, utilizing advanced Microsoft Excel and Good Corporate Governance (GCG) principles.
-                            </p>
-                            <p>
-                                Nationally certified by BNSP as a Digital Media Planner and Junior Computer Operator, with proven expertise in integrating market research, AI tools, and visual campaign production to deliver impactful, measurable marketing media.
-                            </p>
+            <div class="max-w-6xl mx-auto reveal flex flex-col gap-7 lg:gap-8">
+                
+                <!-- Full-Width Box 1: About Me -->
+                <div class="w-full liquid-glass-card rounded-3xl p-7 sm:p-10">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+                        <div>
+                            <span class="text-[11px] font-mono text-slate-400 uppercase tracking-widest block mb-2 font-medium">Background</span>
+                            <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">About Me.</h2>
                         </div>
-                        
-                        <div class="mt-7 pt-5 border-t border-slate-700/40 flex items-center gap-4">
-                            <button onclick="openCvModal()" class="inline-flex items-center gap-2 text-xs font-mono tracking-widest uppercase text-white hover:text-slate-200 border-b border-white/30 hover:border-white pb-0.5 transition-all">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                                <span>Official Resume (PDF)</span>
-                            </button>
-                        </div>
+                        <button onclick="openCvModal()" class="inline-flex items-center gap-2 text-xs font-mono tracking-widest uppercase text-white hover:text-slate-200 border-b border-white/30 hover:border-white pb-1 transition-all self-start md:self-auto">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                            <span>Official Resume (PDF)</span>
+                        </button>
                     </div>
-                    
-                    <!-- Tools & Technologies (8 items) -->
-                    <div class="lg:col-span-6 flex flex-col justify-center">
-                        <div class="flex items-center justify-between border-b border-slate-700/40 pb-2.5 mb-5">
-                            <h3 class="text-white font-medium text-xs uppercase tracking-widest">Tools & Technologies</h3>
-                            <span class="text-xs font-mono text-slate-400">8 Technologies</span>
-                        </div>
 
-                        <div class="grid grid-cols-4 sm:grid-cols-4 gap-2.5 sm:gap-3.5 reveal-stagger">
-                            <!-- Word -->
-                            <div class="liquid-glass p-2.5 rounded-xl flex flex-col items-center justify-center aspect-square hover:-translate-y-1 transition-all duration-300 group relative" title="Word">
-                                <img src="m.jpeg" alt="Word" onerror="this.src='https://placehold.co/100x100/18181b/ffffff?text=Word'" class="w-7 h-7 opacity-60 group-hover:opacity-100 transition-all duration-300 grayscale group-hover:grayscale-0">
-                                <span class="text-[9px] font-mono text-slate-400 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">Word</span>
-                            </div>
-                            <!-- Excel -->
-                            <div class="liquid-glass p-2.5 rounded-xl flex flex-col items-center justify-center aspect-square hover:-translate-y-1 transition-all duration-300 group relative" title="Excel">
-                                <img src="ex.jpg" alt="Excel" onerror="this.src='https://placehold.co/100x100/18181b/ffffff?text=Excel'" class="w-7 h-7 opacity-60 group-hover:opacity-100 transition-all duration-300 grayscale group-hover:grayscale-0">
-                                <span class="text-[9px] font-mono text-slate-400 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">Excel</span>
-                            </div>
-                            <!-- PowerPoint -->
-                            <div class="liquid-glass p-2.5 rounded-xl flex flex-col items-center justify-center aspect-square hover:-translate-y-1 transition-all duration-300 group relative" title="PowerPoint">
-                                <img src="p.jpeg" alt="PowerPoint" onerror="this.src='https://placehold.co/100x100/18181b/ffffff?text=PPT'" class="w-7 h-7 opacity-60 group-hover:opacity-100 transition-all duration-300 grayscale group-hover:grayscale-0">
-                                <span class="text-[9px] font-mono text-slate-400 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">PPT</span>
-                            </div>
-                            <!-- Canva -->
-                            <div class="liquid-glass p-2.5 rounded-xl flex flex-col items-center justify-center aspect-square hover:-translate-y-1 transition-all duration-300 group relative" title="Canva">
-                                <img src="c.png" alt="Canva" onerror="this.src='https://placehold.co/100x100/18181b/ffffff?text=Canva'" class="w-7 h-7 opacity-60 group-hover:opacity-100 transition-all duration-300 grayscale group-hover:grayscale-0">
-                                <span class="text-[9px] font-mono text-slate-400 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">Canva</span>
-                            </div>
-                            <!-- Meta Ads -->
-                            <div class="liquid-glass p-2.5 rounded-xl flex flex-col items-center justify-center aspect-square hover:-translate-y-1 transition-all duration-300 group relative" title="Meta Ads">
-                                <img src="me.png" alt="Meta Ads" onerror="this.src='https://placehold.co/100x100/18181b/ffffff?text=Ads'" class="w-7 h-7 opacity-60 group-hover:opacity-100 transition-all duration-300 grayscale group-hover:grayscale-0">
-                                <span class="text-[9px] font-mono text-slate-400 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">Ads</span>
-                            </div>
-                            <!-- Hermes Agent -->
-                            <div class="liquid-glass p-2.5 rounded-xl flex flex-col items-center justify-center aspect-square hover:-translate-y-1 transition-all duration-300 group relative" title="Hermes Agent">
-                                <img src="https://raw.githubusercontent.com/NousResearch/hermes-agent/main/apps/desktop/assets/icon.png" alt="Hermes Agent" onerror="this.src='https://cdn.simpleicons.org/nousresearch/ffffff'" class="w-7 h-7 opacity-60 group-hover:opacity-100 transition-all duration-300 grayscale group-hover:grayscale-0 rounded-md object-contain">
-                                <span class="text-[9px] font-mono text-slate-400 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">Hermes</span>
-                            </div>
-                            <!-- Power BI -->
-                            <div class="liquid-glass p-2.5 rounded-xl flex flex-col items-center justify-center aspect-square hover:-translate-y-1 transition-all duration-300 group relative" title="Power BI">
-                                <img src="https://raw.githubusercontent.com/microsoft/PowerBI-Icons/main/SVG/Power-BI.svg" alt="Power BI" onerror="this.src='https://cdn.simpleicons.org/powerbi/F2C811'" class="w-7 h-7 opacity-60 group-hover:opacity-100 transition-all duration-300 grayscale group-hover:grayscale-0 object-contain">
-                                <span class="text-[9px] font-mono text-slate-400 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">Power BI</span>
-                            </div>
-                            <!-- GitHub -->
-                            <div class="liquid-glass p-2.5 rounded-xl flex flex-col items-center justify-center aspect-square hover:-translate-y-1 transition-all duration-300 group relative" title="GitHub">
-                                <img src="https://cdn.simpleicons.org/github" alt="GitHub" onerror="this.src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg'" class="w-7 h-7 opacity-60 group-hover:opacity-100 transition-all duration-300 dark:invert object-contain">
-                                <span class="text-[9px] font-mono text-slate-400 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">GitHub</span>
-                            </div>
-                        </div>
+                    <div class="w-full space-y-4 text-slate-300 font-normal leading-relaxed text-sm sm:text-base">
+                        <p>
+                            Bachelor of Business Administration graduate from Diponegoro University, specializing in operational efficiency and digital marketing strategy. Proven experience in optimizing administrative governance and maintaining high-accuracy operational data during an internship at PT PLN PUSMANPRO, utilizing advanced Microsoft Excel and Good Corporate Governance (GCG) principles.
+                        </p>
+                        <p>
+                            Nationally certified by BNSP as a Digital Media Planner and Junior Computer Operator, with proven expertise in integrating market research, AI tools, and visual campaign production to deliver impactful, measurable marketing media.
+                        </p>
                     </div>
                 </div>
+
+                <!-- Full-Width Box 2: Tools & Technologies (Single Box, Grouped with Header per Row) -->
+                <div class="w-full liquid-glass-card rounded-3xl p-7 sm:p-10">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-7 pb-5 border-b border-slate-700/40">
+                        <div>
+                            <span class="text-[11px] font-mono text-slate-400 uppercase tracking-widest block mb-2 font-medium">Capabilities</span>
+                            <h3 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Tools & Technologies.</h3>
+                        </div>
+                        <span class="text-xs font-mono text-slate-400">24 Stack &bull; 3 Categories</span>
+                    </div>
+
+                    <!-- Row-by-Row Grouping with Clear Titles inside 1 Box -->
+                    <div class="space-y-7 reveal-stagger">
+                        
+                        <!-- Row 1: Office & Workspace -->
+                        <div class="pb-6 border-b border-slate-700/30">
+                            <div class="flex items-center justify-between mb-3.5">
+                                <h4 class="text-xs sm:text-sm font-mono uppercase tracking-wider text-white font-semibold">Office & Workspace</h4>
+                                <span class="text-[11px] font-mono text-slate-400">10 Tools</span>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <!-- Word -->
+                                <div class="liquid-glass px-3.5 py-2 rounded-xl flex items-center gap-2.5 hover:-translate-y-0.5 transition-all duration-200 group" title="Microsoft Word">
+                                    <img src="m.jpeg" alt="Word" onerror="this.src='https://placehold.co/100x100/18181b/ffffff?text=Word'" class="w-5 h-5 opacity-75 group-hover:opacity-100 transition-all duration-200 grayscale group-hover:grayscale-0 rounded-sm">
+                                    <span class="text-xs font-mono text-slate-300 group-hover:text-white">Word</span>
+                                </div>
+                                <!-- Excel -->
+                                <div class="liquid-glass px-3.5 py-2 rounded-xl flex items-center gap-2.5 hover:-translate-y-0.5 transition-all duration-200 group" title="Microsoft Excel">
+                                    <img src="ex.jpg" alt="Excel" onerror="this.src='https://placehold.co/100x100/18181b/ffffff?text=Excel'" class="w-5 h-5 opacity-75 group-hover:opacity-100 transition-all duration-200 grayscale group-hover:grayscale-0 rounded-sm">
+                                    <span class="text-xs font-mono text-slate-300 group-hover:text-white">Excel</span>
+                                </div>
+                                <!-- PowerPoint -->
+                                <div class="liquid-glass px-3.5 py-2 rounded-xl flex items-center gap-2.5 hover:-translate-y-0.5 transition-all duration-200 group" title="Microsoft PowerPoint">
+                                    <img src="p.jpeg" alt="PowerPoint" onerror="this.src='https://placehold.co/100x100/18181b/ffffff?text=PPT'" class="w-5 h-5 opacity-75 group-hover:opacity-100 transition-all duration-200 grayscale group-hover:grayscale-0 rounded-sm">
+                                    <span class="text-xs font-mono text-slate-300 group-hover:text-white">PowerPoint</span>
+                                </div>
+                                <!-- Notion -->
+                                <div class="liquid-glass px-3.5 py-2 rounded-xl flex items-center gap-2.5 hover:-translate-y-0.5 transition-all duration-200 group" title="Notion">
+                                    <img src="https://cdn.simpleicons.org/notion" alt="Notion" onerror="this.src='https://placehold.co/100x100/18181b/ffffff?text=Notion'" class="w-5 h-5 opacity-75 group-hover:opacity-100 transition-all duration-200 dark:invert object-contain">
+                                    <span class="text-xs font-mono text-slate-300 group-hover:text-white">Notion</span>
+                                </div>
+                                <!-- Trello -->
+                                <div class="liquid-glass px-3.5 py-2 rounded-xl flex items-center gap-2.5 hover:-translate-y-0.5 transition-all duration-200 group" title="Trello">
+                                    <img src="https://cdn.simpleicons.org/trello" alt="Trello" onerror="this.src='https://placehold.co/100x100/18181b/ffffff?text=Trello'" class="w-5 h-5 opacity-75 group-hover:opacity-100 transition-all duration-200 grayscale group-hover:grayscale-0 object-contain">
+                                    <span class="text-xs font-mono text-slate-300 group-hover:text-white">Trello</span>
+                                </div>
+                                <!-- Google Drive -->
+                                <div class="liquid-glass px-3.5 py-2 rounded-xl flex items-center gap-2.5 hover:-translate-y-0.5 transition-all duration-200 group" title="Google Drive">
+                                    <img src="https://cdn.simpleicons.org/googledrive" alt="Google Drive" onerror="this.src='https://placehold.co/100x100/18181b/ffffff?text=Drive'" class="w-5 h-5 opacity-75 group-hover:opacity-100 transition-all duration-200 grayscale group-hover:grayscale-0 object-contain">
+                                    <span class="text-xs font-mono text-slate-300 group-hover:text-white">Google Drive</span>
+                                </div>
+                                <!-- Google Docs -->
+                                <div class="liquid-glass px-3.5 py-2 rounded-xl flex items-center gap-2.5 hover:-translate-y-0.5 transition-all duration-200 group" title="Google Docs">
+                                    <img src="https://cdn.simpleicons.org/googledocs" alt="Google Docs" onerror="this.src='https://placehold.co/100x100/18181b/ffffff?text=Docs'" class="w-5 h-5 opacity-75 group-hover:opacity-100 transition-all duration-200 grayscale group-hover:grayscale-0 object-contain">
+                                    <span class="text-xs font-mono text-slate-300 group-hover:text-white">Google Docs</span>
+                                </div>
+                                <!-- Google Sheets -->
+                                <div class="liquid-glass px-3.5 py-2 rounded-xl flex items-center gap-2.5 hover:-translate-y-0.5 transition-all duration-200 group" title="Google Sheets">
+                                    <img src="https://cdn.simpleicons.org/googlesheets" alt="Google Sheets" onerror="this.src='https://placehold.co/100x100/18181b/ffffff?text=Sheets'" class="w-5 h-5 opacity-75 group-hover:opacity-100 transition-all duration-200 grayscale group-hover:grayscale-0 object-contain">
+                                    <span class="text-xs font-mono text-slate-300 group-hover:text-white">Google Sheets</span>
+                                </div>
+                                <!-- Google Forms -->
+                                <div class="liquid-glass px-3.5 py-2 rounded-xl flex items-center gap-2.5 hover:-translate-y-0.5 transition-all duration-200 group" title="Google Forms">
+                                    <img src="https://cdn.simpleicons.org/googleforms" alt="Google Forms" onerror="this.src='https://placehold.co/100x100/18181b/ffffff?text=Forms'" class="w-5 h-5 opacity-75 group-hover:opacity-100 transition-all duration-200 grayscale group-hover:grayscale-0 object-contain">
+                                    <span class="text-xs font-mono text-slate-300 group-hover:text-white">Google Forms</span>
+                                </div>
+                                <!-- Google Workspace -->
+                                <div class="liquid-glass px-3.5 py-2 rounded-xl flex items-center gap-2.5 hover:-translate-y-0.5 transition-all duration-200 group" title="Google Workspace">
+                                    <img src="https://cdn.simpleicons.org/google" alt="Google Workspace" onerror="this.src='https://placehold.co/100x100/18181b/ffffff?text=GWS'" class="w-5 h-5 opacity-75 group-hover:opacity-100 transition-all duration-200 grayscale group-hover:grayscale-0 object-contain">
+                                    <span class="text-xs font-mono text-slate-300 group-hover:text-white">Google Workspace</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Row 2: AI Tools & Agents -->
+                        <div class="pb-6 border-b border-slate-700/30">
+                            <div class="flex items-center justify-between mb-3.5">
+                                <h4 class="text-xs sm:text-sm font-mono uppercase tracking-wider text-white font-semibold">AI Tools & Agents</h4>
+                                <span class="text-[11px] font-mono text-emerald-400">6 Tools</span>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <!-- Hermes Agent -->
+                                <div class="liquid-glass px-3.5 py-2 rounded-xl flex items-center gap-2.5 hover:-translate-y-0.5 transition-all duration-200 group" title="Hermes Agent">
+                                    <img src="https://raw.githubusercontent.com/NousResearch/hermes-agent/main/apps/desktop/assets/icon.png" alt="Hermes Agent" onerror="this.src='https://cdn.simpleicons.org/nousresearch/ffffff'" class="w-5 h-5 opacity-80 group-hover:opacity-100 transition-all duration-200 grayscale group-hover:grayscale-0 rounded-md object-contain">
+                                    <span class="text-xs font-mono text-slate-300 group-hover:text-white">Hermes Agent</span>
+                                </div>
+                                <!-- OpenAI Codex -->
+                                <div class="liquid-glass px-3.5 py-2 rounded-xl flex items-center gap-2.5 hover:-translate-y-0.5 transition-all duration-200 group" title="OpenAI Codex">
+                                    <img src="https://cdn.simpleicons.org/openai" alt="Codex" onerror="this.src='https://placehold.co/100x100/18181b/ffffff?text=Codex'" class="w-5 h-5 opacity-80 group-hover:opacity-100 transition-all duration-200 dark:invert object-contain">
+                                    <span class="text-xs font-mono text-slate-300 group-hover:text-white">Codex</span>
+                                </div>
+                                <!-- Antigravity -->
+                                <div class="liquid-glass px-3.5 py-2 rounded-xl flex items-center gap-2.5 hover:-translate-y-0.5 transition-all duration-200 group" title="Antigravity">
+                                    <img src="https://cdn.simpleicons.org/googlegemini" alt="Antigravity" onerror="this.src='https://placehold.co/100x100/18181b/ffffff?text=AG'" class="w-5 h-5 opacity-80 group-hover:opacity-100 transition-all duration-200 grayscale group-hover:grayscale-0 object-contain">
+                                    <span class="text-xs font-mono text-slate-300 group-hover:text-white">Antigravity</span>
+                                </div>
+                                <!-- Claude Code -->
+                                <div class="liquid-glass px-3.5 py-2 rounded-xl flex items-center gap-2.5 hover:-translate-y-0.5 transition-all duration-200 group" title="Claude Code">
+                                    <img src="https://cdn.simpleicons.org/anthropic" alt="Claude Code" onerror="this.src='https://placehold.co/100x100/18181b/ffffff?text=Claude'" class="w-5 h-5 opacity-80 group-hover:opacity-100 transition-all duration-200 dark:invert object-contain">
+                                    <span class="text-xs font-mono text-slate-300 group-hover:text-white">Claude Code</span>
+                                </div>
+                                <!-- ChatGPT -->
+                                <div class="liquid-glass px-3.5 py-2 rounded-xl flex items-center gap-2.5 hover:-translate-y-0.5 transition-all duration-200 group" title="ChatGPT">
+                                    <img src="https://cdn.simpleicons.org/openai" alt="ChatGPT" onerror="this.src='https://placehold.co/100x100/18181b/ffffff?text=GPT'" class="w-5 h-5 opacity-80 group-hover:opacity-100 transition-all duration-200 dark:invert object-contain">
+                                    <span class="text-xs font-mono text-slate-300 group-hover:text-white">ChatGPT</span>
+                                </div>
+                                <!-- NotebookLM -->
+                                <div class="liquid-glass px-3.5 py-2 rounded-xl flex items-center gap-2.5 hover:-translate-y-0.5 transition-all duration-200 group" title="NotebookLM">
+                                    <img src="https://cdn.simpleicons.org/google" alt="NotebookLM" onerror="this.src='https://placehold.co/100x100/18181b/ffffff?text=NLM'" class="w-5 h-5 opacity-80 group-hover:opacity-100 transition-all duration-200 grayscale group-hover:grayscale-0 object-contain">
+                                    <span class="text-xs font-mono text-slate-300 group-hover:text-white">NotebookLM</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Row 3: Data, Design & Dev -->
+                        <div>
+                            <div class="flex items-center justify-between mb-3.5">
+                                <h4 class="text-xs sm:text-sm font-mono uppercase tracking-wider text-white font-semibold">Data, Design & Dev</h4>
+                                <span class="text-[11px] font-mono text-slate-400">8 Tools</span>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <!-- Power BI -->
+                                <div class="liquid-glass px-3.5 py-2 rounded-xl flex items-center gap-2.5 hover:-translate-y-0.5 transition-all duration-200 group" title="Power BI">
+                                    <img src="https://raw.githubusercontent.com/microsoft/PowerBI-Icons/main/SVG/Power-BI.svg" alt="Power BI" onerror="this.src='https://cdn.simpleicons.org/powerbi/F2C811'" class="w-5 h-5 opacity-80 group-hover:opacity-100 transition-all duration-200 grayscale group-hover:grayscale-0 object-contain">
+                                    <span class="text-xs font-mono text-slate-300 group-hover:text-white">Power BI</span>
+                                </div>
+                                <!-- Looker Studio -->
+                                <div class="liquid-glass px-3.5 py-2 rounded-xl flex items-center gap-2.5 hover:-translate-y-0.5 transition-all duration-200 group" title="Looker Studio">
+                                    <img src="https://cdn.simpleicons.org/looker" alt="Looker Studio" onerror="this.src='https://placehold.co/100x100/18181b/ffffff?text=Looker'" class="w-5 h-5 opacity-80 group-hover:opacity-100 transition-all duration-200 grayscale group-hover:grayscale-0 object-contain">
+                                    <span class="text-xs font-mono text-slate-300 group-hover:text-white">Looker Studio</span>
+                                </div>
+                                <!-- Google Analytics -->
+                                <div class="liquid-glass px-3.5 py-2 rounded-xl flex items-center gap-2.5 hover:-translate-y-0.5 transition-all duration-200 group" title="Google Analytics">
+                                    <img src="https://cdn.simpleicons.org/googleanalytics" alt="Google Analytics" onerror="this.src='https://placehold.co/100x100/18181b/ffffff?text=GA4'" class="w-5 h-5 opacity-80 group-hover:opacity-100 transition-all duration-200 grayscale group-hover:grayscale-0 object-contain">
+                                    <span class="text-xs font-mono text-slate-300 group-hover:text-white">Google Analytics</span>
+                                </div>
+                                <!-- Meta Ads -->
+                                <div class="liquid-glass px-3.5 py-2 rounded-xl flex items-center gap-2.5 hover:-translate-y-0.5 transition-all duration-200 group" title="Meta Ads">
+                                    <img src="me.png" alt="Meta Ads" onerror="this.src='https://placehold.co/100x100/18181b/ffffff?text=Ads'" class="w-5 h-5 opacity-80 group-hover:opacity-100 transition-all duration-200 grayscale group-hover:grayscale-0 rounded-sm">
+                                    <span class="text-xs font-mono text-slate-300 group-hover:text-white">Meta Ads</span>
+                                </div>
+                                <!-- Canva -->
+                                <div class="liquid-glass px-3.5 py-2 rounded-xl flex items-center gap-2.5 hover:-translate-y-0.5 transition-all duration-200 group" title="Canva">
+                                    <img src="c.png" alt="Canva" onerror="this.src='https://placehold.co/100x100/18181b/ffffff?text=Canva'" class="w-5 h-5 opacity-80 group-hover:opacity-100 transition-all duration-200 grayscale group-hover:grayscale-0 rounded-sm">
+                                    <span class="text-xs font-mono text-slate-300 group-hover:text-white">Canva</span>
+                                </div>
+                                <!-- Figma -->
+                                <div class="liquid-glass px-3.5 py-2 rounded-xl flex items-center gap-2.5 hover:-translate-y-0.5 transition-all duration-200 group" title="Figma">
+                                    <img src="https://cdn.simpleicons.org/figma" alt="Figma" onerror="this.src='https://placehold.co/100x100/18181b/ffffff?text=Figma'" class="w-5 h-5 opacity-80 group-hover:opacity-100 transition-all duration-200 grayscale group-hover:grayscale-0 object-contain">
+                                    <span class="text-xs font-mono text-slate-300 group-hover:text-white">Figma</span>
+                                </div>
+                                <!-- CapCut -->
+                                <div class="liquid-glass px-3.5 py-2 rounded-xl flex items-center gap-2.5 hover:-translate-y-0.5 transition-all duration-200 group" title="CapCut">
+                                    <img src="https://cdn.simpleicons.org/bytedance" alt="CapCut" onerror="this.src='https://placehold.co/100x100/18181b/ffffff?text=CapCut'" class="w-5 h-5 opacity-80 group-hover:opacity-100 transition-all duration-200 dark:invert object-contain">
+                                    <span class="text-xs font-mono text-slate-300 group-hover:text-white">CapCut</span>
+                                </div>
+                                <!-- GitHub -->
+                                <div class="liquid-glass px-3.5 py-2 rounded-xl flex items-center gap-2.5 hover:-translate-y-0.5 transition-all duration-200 group" title="GitHub">
+                                    <img src="https://cdn.simpleicons.org/github" alt="GitHub" onerror="this.src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg'" class="w-5 h-5 opacity-80 group-hover:opacity-100 transition-all duration-200 dark:invert object-contain">
+                                    <span class="text-xs font-mono text-slate-300 group-hover:text-white">GitHub</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Full-Width Box 3: Soft Skills (16 Interpersonal & Professional Skills) -->
+                <div class="w-full liquid-glass-card rounded-3xl p-7 sm:p-10">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6 pb-5 border-b border-slate-700/40">
+                        <div>
+                            <span class="text-[11px] font-mono text-slate-400 uppercase tracking-widest block mb-2 font-medium">Interpersonal & Professional</span>
+                            <h3 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Soft Skills.</h3>
+                        </div>
+                        <span class="text-xs font-mono text-slate-400">16 Core Competencies</span>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5 reveal-stagger">
+                        <span class="liquid-glass px-3.5 py-2 rounded-xl text-xs font-mono text-slate-300 hover:text-white hover:-translate-y-0.5 transition-all duration-200">Strategic Thinking</span>
+                        <span class="liquid-glass px-3.5 py-2 rounded-xl text-xs font-mono text-slate-300 hover:text-white hover:-translate-y-0.5 transition-all duration-200">Leadership & Team Management</span>
+                        <span class="liquid-glass px-3.5 py-2 rounded-xl text-xs font-mono text-slate-300 hover:text-white hover:-translate-y-0.5 transition-all duration-200">Public Speaking</span>
+                        <span class="liquid-glass px-3.5 py-2 rounded-xl text-xs font-mono text-slate-300 hover:text-white hover:-translate-y-0.5 transition-all duration-200">Analytical Problem Solving</span>
+                        <span class="liquid-glass px-3.5 py-2 rounded-xl text-xs font-mono text-slate-300 hover:text-white hover:-translate-y-0.5 transition-all duration-200">Business Communication</span>
+                        <span class="liquid-glass px-3.5 py-2 rounded-xl text-xs font-mono text-slate-300 hover:text-white hover:-translate-y-0.5 transition-all duration-200">Time Management</span>
+                        <span class="liquid-glass px-3.5 py-2 rounded-xl text-xs font-mono text-slate-300 hover:text-white hover:-translate-y-0.5 transition-all duration-200">Attention to Detail</span>
+                        <span class="liquid-glass px-3.5 py-2 rounded-xl text-xs font-mono text-slate-300 hover:text-white hover:-translate-y-0.5 transition-all duration-200">Cross-Functional Collaboration</span>
+                        <span class="liquid-glass px-3.5 py-2 rounded-xl text-xs font-mono text-slate-300 hover:text-white hover:-translate-y-0.5 transition-all duration-200">Adaptability & Agility</span>
+                        <span class="liquid-glass px-3.5 py-2 rounded-xl text-xs font-mono text-slate-300 hover:text-white hover:-translate-y-0.5 transition-all duration-200">Stakeholder Negotiation</span>
+                        <span class="liquid-glass px-3.5 py-2 rounded-xl text-xs font-mono text-slate-300 hover:text-white hover:-translate-y-0.5 transition-all duration-200">Creative Campaign Ideation</span>
+                        <span class="liquid-glass px-3.5 py-2 rounded-xl text-xs font-mono text-slate-300 hover:text-white hover:-translate-y-0.5 transition-all duration-200">Decision Making</span>
+                        <span class="liquid-glass px-3.5 py-2 rounded-xl text-xs font-mono text-slate-300 hover:text-white hover:-translate-y-0.5 transition-all duration-200">Operational Discipline</span>
+                        <span class="liquid-glass px-3.5 py-2 rounded-xl text-xs font-mono text-slate-300 hover:text-white hover:-translate-y-0.5 transition-all duration-200">Project Coordination</span>
+                        <span class="liquid-glass px-3.5 py-2 rounded-xl text-xs font-mono text-slate-300 hover:text-white hover:-translate-y-0.5 transition-all duration-200">Critical Thinking</span>
+                        <span class="liquid-glass px-3.5 py-2 rounded-xl text-xs font-mono text-slate-300 hover:text-white hover:-translate-y-0.5 transition-all duration-200">Emotional Intelligence</span>
+                    </div>
+                </div>
+
             </div>
         </section>
 
@@ -681,10 +940,10 @@
                                         <span class="text-[9px] font-mono text-slate-500">01/03</span>
                                     </div>
                                     <div class="relative w-full h-[calc(100%-27px)] overflow-hidden bg-[#0e1726]">
-                                        <img src="p1.jpg" alt="Pencatatan Keuangan" onerror="this.src='https://placehold.co/600x338/0f172a/ffffff?text=Pencatatan+Keuangan'" class="w-full h-full object-cover object-center pointer-events-none">
-                                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent"></div>
+                                        <img src="p1.jpg" alt="Pencatatan Keuangan" onerror="this.src='https://placehold.co/600x338/E7E5DF/2B2B29?text=Pencatatan+Keuangan'" class="w-full h-full object-cover object-center pointer-events-none">
+                                        <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"></div>
                                         <div class="absolute bottom-2 left-2.5">
-                                            <span class="px-2 py-0.5 rounded-full liquid-pill text-white text-[9px] font-medium">Web Application</span>
+                                            <span class="px-2.5 py-0.5 rounded-full liquid-pill text-[9px] font-semibold">Web Application</span>
                                         </div>
                                     </div>
                                 </div>
@@ -701,10 +960,10 @@
                                         <span class="text-[9px] font-mono text-slate-500">02/03</span>
                                     </div>
                                     <div class="relative w-full h-[calc(100%-27px)] overflow-hidden bg-[#0e1726]">
-                                        <img src="p2.jpg?v=2" alt="PRD Studio" onerror="this.src='https://placehold.co/600x338/0f172a/ffffff?text=PRD+Studio'" class="w-full h-full object-cover object-center pointer-events-none">
-                                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent"></div>
+                                        <img src="p2.jpg?v=2" alt="PRD Studio" onerror="this.src='https://placehold.co/600x338/E7E5DF/2B2B29?text=PRD+Studio'" class="w-full h-full object-cover object-center pointer-events-none">
+                                        <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"></div>
                                         <div class="absolute bottom-2 left-2.5">
-                                            <span class="px-2 py-0.5 rounded-full liquid-pill text-white text-[9px] font-medium">Productivity Tool</span>
+                                            <span class="px-2.5 py-0.5 rounded-full liquid-pill text-[9px] font-semibold">Productivity Tool</span>
                                         </div>
                                     </div>
                                 </div>
@@ -721,10 +980,10 @@
                                         <span class="text-[9px] font-mono text-slate-500">03/03</span>
                                     </div>
                                     <div class="relative w-full h-[calc(100%-27px)] overflow-hidden bg-[#0e1726]">
-                                        <img src="p3.png?v=2" alt="Toko NK - Kasir POS" onerror="this.src='https://placehold.co/600x338/0f172a/ffffff?text=Toko+NK+POS'" class="w-full h-full object-cover object-center pointer-events-none">
-                                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent"></div>
+                                        <img src="p3.png?v=2" alt="Toko NK - Kasir POS" onerror="this.src='https://placehold.co/600x338/E7E5DF/2B2B29?text=Toko+NK+POS'" class="w-full h-full object-cover object-center pointer-events-none">
+                                        <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"></div>
                                         <div class="absolute bottom-2 left-2.5">
-                                            <span class="px-2 py-0.5 rounded-full liquid-pill text-white text-[9px] font-medium">Point of Sales</span>
+                                            <span class="px-2.5 py-0.5 rounded-full liquid-pill text-[9px] font-semibold">Point of Sales</span>
                                         </div>
                                     </div>
                                 </div>
@@ -736,16 +995,20 @@
                         <div id="workDots" class="flex items-center justify-center gap-2 mt-3.5 mb-2.5"></div>
 
                         <!-- Work Information Details -->
-                        <div id="workInfoContainer" class="text-center pt-1.5 transition-all duration-200">
-                            <span id="workBadge" class="inline-block text-[10px] font-mono tracking-widest text-slate-400 uppercase mb-1">Web Application / System</span>
-                            <h4 id="workTitle" class="text-xl sm:text-2xl font-bold text-white tracking-tight mb-1.5">Pencatatan Keuangan</h4>
-                            <p id="workDesc" class="text-slate-300 text-xs sm:text-sm leading-relaxed font-light line-clamp-3 mb-3.5">
-                                Platform pengelolaan operasional keuangan dan pencatatan transaksi terintegrasi dengan akses multi-peran pengguna dan reporting otomatis.
-                            </p>
-                            <div id="workTags" class="flex flex-wrap items-center justify-center gap-1.5"></div>
-                            <a id="workLink" href="https://ramaarlyc.github.io/pencatatan-keuangan/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 mt-3 text-xs font-mono text-slate-300 hover:text-white transition-colors" aria-label="Buka project Pencatatan Keuangan">
-                                Buka project <span aria-hidden="true">↗</span>
-                            </a>
+                        <div id="workInfoContainer" class="text-center pt-1.5 transition-all duration-200 flex flex-col justify-between min-h-[165px]">
+                            <div>
+                                <span id="workBadge" class="inline-block text-[10px] font-mono tracking-widest text-slate-400 uppercase mb-1">Web Application / System</span>
+                                <h4 id="workTitle" class="text-xl sm:text-2xl font-bold text-white tracking-tight mb-1.5">Pencatatan Keuangan</h4>
+                                <p id="workDesc" class="text-slate-300 text-xs sm:text-sm leading-relaxed font-light line-clamp-3 h-[3.9rem] sm:h-[4.3rem] overflow-hidden mb-3.5">
+                                    Platform pengelolaan operasional keuangan dan pencatatan transaksi terintegrasi dengan akses multi-peran pengguna dan reporting otomatis.
+                                </p>
+                            </div>
+                            <div>
+                                <div id="workTags" class="flex flex-wrap items-center justify-center gap-1.5 min-h-[24px]"></div>
+                                <a id="workLink" href="https://ramaarlyc.github.io/pencatatan-keuangan/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 mt-3 text-xs font-mono text-slate-300 hover:text-white transition-colors" aria-label="Buka project Pencatatan Keuangan">
+                                    Buka project <span aria-hidden="true">↗</span>
+                                </a>
+                            </div>
                         </div>
                     </div>
 
@@ -776,7 +1039,7 @@
                                 <div class="coverflow-card rounded-2xl overflow-hidden liquid-glass-card bg-[#0b101b]" data-cert-index="0">
                                     <div class="px-3 py-1.5 bg-black/60 border-b border-slate-700/40 flex items-center justify-between">
                                         <div class="flex items-center gap-1.5">
-                                            <span class="w-2 h-2 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)]"></span>
+                                            <span class="w-2 h-2 rounded-full bg-[#4A4A46]"></span>
                                             <span class="text-[9px] font-mono text-slate-200">BNSP RI / Terverifikasi</span>
                                         </div>
                                         <span class="text-[9px] font-mono text-slate-500">01/07</span>
@@ -789,7 +1052,7 @@
                                                 <p class="text-[10px] text-slate-300 mt-1">Badan Nasional Sertifikasi Profesi</p>
                                             </div>
                                             <div class="w-8 h-8 rounded-lg liquid-glass flex items-center justify-center">
-                                                <svg class="w-4 h-4 text-slate-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                                <svg class="w-4 h-4 cert-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                                             </div>
                                         </div>
                                         <div class="flex items-center justify-between border-t border-slate-700/40 pt-1.5 text-[9px] font-mono text-slate-400">
@@ -803,7 +1066,7 @@
                                 <div class="coverflow-card rounded-2xl overflow-hidden liquid-glass-card bg-[#0b101b]" data-cert-index="1">
                                     <div class="px-3 py-1.5 bg-black/60 border-b border-slate-700/40 flex items-center justify-between">
                                         <div class="flex items-center gap-1.5">
-                                            <span class="w-2 h-2 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)]"></span>
+                                            <span class="w-2 h-2 rounded-full bg-[#4A4A46]"></span>
                                             <span class="text-[9px] font-mono text-slate-200">BNSP RI / LSP Teknologi Digital</span>
                                         </div>
                                         <span class="text-[9px] font-mono text-slate-500">02/07</span>
@@ -816,7 +1079,7 @@
                                                 <p class="text-[10px] text-slate-300 mt-1">LSP Teknologi Digital / BNSP RI</p>
                                             </div>
                                             <div class="w-8 h-8 rounded-lg liquid-glass flex items-center justify-center">
-                                                <svg class="w-4 h-4 text-slate-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                                <svg class="w-4 h-4 cert-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
                                             </div>
                                         </div>
                                         <div class="flex items-center justify-between border-t border-slate-700/40 pt-1.5 text-[9px] font-mono text-slate-400">
@@ -830,7 +1093,7 @@
                                 <div class="coverflow-card rounded-2xl overflow-hidden liquid-glass-card bg-[#0b101b]" data-cert-index="2">
                                     <div class="px-3 py-1.5 bg-black/60 border-b border-slate-700/40 flex items-center justify-between">
                                         <div class="flex items-center gap-1.5">
-                                            <span class="w-2 h-2 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)]"></span>
+                                            <span class="w-2 h-2 rounded-full bg-[#4A4A46]"></span>
                                             <span class="text-[9px] font-mono text-slate-200">BUMN Internship / Resmi</span>
                                         </div>
                                         <span class="text-[9px] font-mono text-slate-500">03/07</span>
@@ -843,7 +1106,7 @@
                                                 <p class="text-[10px] text-slate-300 mt-1">Divisi Keuangan, Komunikasi & Umum (APKU)</p>
                                             </div>
                                             <div class="w-8 h-8 rounded-lg liquid-glass flex items-center justify-center">
-                                                <svg class="w-4 h-4 text-slate-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                                                <svg class="w-4 h-4 cert-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
                                             </div>
                                         </div>
                                         <div class="flex items-center justify-between border-t border-slate-700/40 pt-1.5 text-[9px] font-mono text-slate-400">
@@ -857,7 +1120,7 @@
                                 <div class="coverflow-card rounded-2xl overflow-hidden liquid-glass-card bg-[#0b101b]" data-cert-index="3">
                                     <div class="px-3 py-1.5 bg-black/60 border-b border-slate-700/40 flex items-center justify-between">
                                         <div class="flex items-center gap-1.5">
-                                            <span class="w-2 h-2 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)]"></span>
+                                            <span class="w-2 h-2 rounded-full bg-[#4A4A46]"></span>
                                             <span class="text-[9px] font-mono text-slate-200">Piagam Penghargaan Dekan</span>
                                         </div>
                                         <span class="text-[9px] font-mono text-slate-500">04/07</span>
@@ -870,7 +1133,7 @@
                                                 <p class="text-[10px] text-slate-300 mt-1">FISIP Universitas Diponegoro</p>
                                             </div>
                                             <div class="w-8 h-8 rounded-lg liquid-glass flex items-center justify-center">
-                                                <svg class="w-4 h-4 text-slate-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path></svg>
+                                                <svg class="w-4 h-4 cert-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path></svg>
                                             </div>
                                         </div>
                                         <div class="flex items-center justify-between border-t border-slate-700/40 pt-1.5 text-[9px] font-mono text-slate-400">
@@ -884,7 +1147,7 @@
                                 <div class="coverflow-card rounded-2xl overflow-hidden liquid-glass-card bg-[#0b101b]" data-cert-index="4">
                                     <div class="px-3 py-1.5 bg-black/60 border-b border-slate-700/40 flex items-center justify-between">
                                         <div class="flex items-center gap-1.5">
-                                            <span class="w-2 h-2 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)]"></span>
+                                            <span class="w-2 h-2 rounded-full bg-[#4A4A46]"></span>
                                             <span class="text-[9px] font-mono text-slate-200">Pendidikan Tinggi Resmi</span>
                                         </div>
                                         <span class="text-[9px] font-mono text-slate-500">05/07</span>
@@ -897,7 +1160,7 @@
                                                 <p class="text-[10px] text-slate-300 mt-1">Fakultas Ilmu Sosial dan Ilmu Politik (FISIP)</p>
                                             </div>
                                             <div class="w-8 h-8 rounded-lg liquid-glass flex items-center justify-center">
-                                                <svg class="w-4 h-4 text-slate-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l9-5-9-5-9 5 9 5z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path></svg>
+                                                <svg class="w-4 h-4 cert-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l9-5-9-5-9 5 9 5z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path></svg>
                                             </div>
                                         </div>
                                         <div class="flex items-center justify-between border-t border-slate-700/40 pt-1.5 text-[9px] font-mono text-slate-400">
@@ -911,7 +1174,7 @@
                                 <div class="coverflow-card rounded-2xl overflow-hidden liquid-glass-card bg-[#0b101b]" data-cert-index="5">
                                     <div class="px-3 py-1.5 bg-black/60 border-b border-slate-700/40 flex items-center justify-between">
                                         <div class="flex items-center gap-1.5">
-                                            <span class="w-2 h-2 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)]"></span>
+                                            <span class="w-2 h-2 rounded-full bg-[#4A4A46]"></span>
                                             <span class="text-[9px] font-mono text-slate-200">Tingkat Internasional</span>
                                         </div>
                                         <span class="text-[9px] font-mono text-slate-500">06/07</span>
@@ -924,7 +1187,7 @@
                                                 <p class="text-[10px] text-slate-300 mt-1">Singapore & Malaysia Selection (SYEF)</p>
                                             </div>
                                             <div class="w-8 h-8 rounded-lg liquid-glass flex items-center justify-center">
-                                                <svg class="w-4 h-4 text-slate-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                                <svg class="w-4 h-4 cert-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                                             </div>
                                         </div>
                                         <div class="flex items-center justify-between border-t border-slate-700/40 pt-1.5 text-[9px] font-mono text-slate-400">
@@ -938,7 +1201,7 @@
                                 <div class="coverflow-card rounded-2xl overflow-hidden liquid-glass-card bg-[#0b101b]" data-cert-index="6">
                                     <div class="px-3 py-1.5 bg-black/60 border-b border-slate-700/40 flex items-center justify-between">
                                         <div class="flex items-center gap-1.5">
-                                            <span class="w-2 h-2 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)]"></span>
+                                            <span class="w-2 h-2 rounded-full bg-[#4A4A46]"></span>
                                             <span class="text-[9px] font-mono text-slate-200">Tingkat Nasional / Terverifikasi</span>
                                         </div>
                                         <span class="text-[9px] font-mono text-slate-500">07/07</span>
@@ -951,7 +1214,7 @@
                                                 <p class="text-[10px] text-slate-300 mt-1">Pelatihan Soft Skills Nasional SYEF</p>
                                             </div>
                                             <div class="w-8 h-8 rounded-lg liquid-glass flex items-center justify-center">
-                                                <svg class="w-4 h-4 text-slate-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                                                <svg class="w-4 h-4 cert-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
                                             </div>
                                         </div>
                                         <div class="flex items-center justify-between border-t border-slate-700/40 pt-1.5 text-[9px] font-mono text-slate-400">
@@ -968,13 +1231,15 @@
                         <div id="certDots" class="flex items-center justify-center gap-2 mt-3.5 mb-2.5"></div>
 
                         <!-- Cert Information Details -->
-                        <div id="certInfoContainer" class="text-center pt-1.5 transition-all duration-200">
-                            <span id="certBadge" class="inline-block text-[10px] font-mono tracking-widest text-slate-400 uppercase mb-1">BNSP RI / Sertifikasi Profesi SKKNI</span>
-                            <h4 id="certTitle" class="text-xl sm:text-2xl font-bold text-white tracking-tight mb-1.5">Digital Media Planner</h4>
-                            <p id="certDesc" class="text-slate-300 text-xs sm:text-sm leading-relaxed font-light line-clamp-3 mb-3.5">
-                                Sertifikasi profesi resmi BNSP dengan kompetensi riset pasar, SEO/SEM, perancangan strategi konten, copywriting iklan kreatif, dan perumusan framework pemasaran digital.
-                            </p>
-                            <div id="certTags" class="flex flex-wrap items-center justify-center gap-1.5"></div>
+                        <div id="certInfoContainer" class="text-center pt-1.5 transition-all duration-200 flex flex-col justify-between min-h-[165px]">
+                            <div>
+                                <span id="certBadge" class="inline-block text-[10px] font-mono tracking-widest text-slate-400 uppercase mb-1">BNSP RI / Sertifikasi Profesi SKKNI</span>
+                                <h4 id="certTitle" class="text-xl sm:text-2xl font-bold text-white tracking-tight mb-1.5">Digital Media Planner</h4>
+                                <p id="certDesc" class="text-slate-300 text-xs sm:text-sm leading-relaxed font-light line-clamp-3 h-[3.9rem] sm:h-[4.3rem] overflow-hidden mb-3.5">
+                                    Sertifikasi profesi resmi BNSP dengan kompetensi riset pasar, SEO/SEM, perancangan strategi konten, copywriting iklan kreatif, dan perumusan framework pemasaran digital.
+                                </p>
+                            </div>
+                            <div id="certTags" class="flex flex-wrap items-center justify-center gap-1.5 min-h-[24px]"></div>
                         </div>
                     </div>
 
@@ -999,6 +1264,7 @@
                 </div>
             </div>
         </section>
+
     </main>
 
     <!-- Footer -->
@@ -1119,15 +1385,14 @@
             yearElem.textContent = new Date().getFullYear();
         }
 
-        // Hoisted 3D theme callback & carousel states
-        var updateThreeTheme = null;
+        // Carousel states
         let currentWorkIndex = 0;
         let currentCertIndex = 0;
         let isWorkBusy = false;
         let isCertBusy = false;
         let isShowcaseReady = false;
 
-        // Theme Toggle Logic
+        // Theme Toggle Logic (Default: Dark Mode)
         function initTheme() {
             const savedTheme = localStorage.getItem('theme');
             if (savedTheme === 'light') {
@@ -1140,60 +1405,37 @@
         function setTheme(theme) {
             const moonIcon = document.getElementById('moonIcon');
             const sunIcon = document.getElementById('sunIcon');
-            if (theme === 'light') {
-                document.documentElement.classList.add('light');
-                document.documentElement.classList.remove('dark');
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark');
+                document.documentElement.classList.remove('light');
                 if (moonIcon && sunIcon) {
                     moonIcon.classList.add('hidden');
                     sunIcon.classList.remove('hidden');
                 }
-                localStorage.setItem('theme', 'light');
+                localStorage.setItem('theme', 'dark');
             } else {
-                document.documentElement.classList.remove('light');
-                document.documentElement.classList.add('dark');
+                document.documentElement.classList.remove('dark');
+                document.documentElement.classList.add('light');
                 if (moonIcon && sunIcon) {
                     moonIcon.classList.remove('hidden');
                     sunIcon.classList.add('hidden');
                 }
-                localStorage.setItem('theme', 'dark');
+                localStorage.setItem('theme', 'light');
             }
             if (isShowcaseReady) {
                 renderWorkDeck(currentWorkIndex, 'direct');
                 renderCertDeck(currentCertIndex, 'direct');
             }
-            if (typeof updateThreeTheme === 'function') {
-                updateThreeTheme(theme === 'light');
-            }
         }
 
         function toggleTheme() {
-            const isLight = document.documentElement.classList.contains('light');
-            setTheme(isLight ? 'dark' : 'light');
+            const isDark = document.documentElement.classList.contains('dark');
+            setTheme(isDark ? 'light' : 'dark');
         }
 
         initTheme();
 
-        // Lenis Smooth Scroll Setup (Fast & Feather-Light)
-        let lenis;
-        if (typeof Lenis !== 'undefined') {
-            lenis = new Lenis({
-                duration: 0.8,
-                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -8 * t)),
-                direction: 'vertical',
-                gestureDirection: 'vertical',
-                smooth: true,
-                smoothTouch: false,
-                touchMultiplier: 1.6,
-            });
-
-            function raf(time) {
-                lenis.raf(time);
-                requestAnimationFrame(raf);
-            }
-            requestAnimationFrame(raf);
-        }
-
-        // Ultra-Performant Scroll & Section Observer (Zero Layout Thrashing)
+        // Ultra-Performant Native Scroll & Section Observer
         const navLinks = document.querySelectorAll('#mainNav .nav-link');
         const sections = document.querySelectorAll('section[id]');
         const progressBar = document.getElementById('scrollProgressBar');
@@ -1204,12 +1446,7 @@
                 const targetId = link.getAttribute('href');
                 const targetElem = document.querySelector(targetId);
                 if (!targetElem) return;
-
-                if (lenis) {
-                    lenis.scrollTo(targetElem, { offset: -20, duration: 0.8 });
-                } else {
-                    targetElem.scrollIntoView({ behavior: 'smooth' });
-                }
+                targetElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
             });
         });
 
@@ -1277,7 +1514,6 @@
             modalContent.classList.remove('scale-95');
             modalContent.classList.add('scale-100');
             document.body.style.overflow = 'hidden';
-            if (lenis) lenis.stop();
         }
 
         function closeModal() {
@@ -1286,7 +1522,6 @@
             modalContent.classList.remove('scale-100');
             modalContent.classList.add('scale-95');
             document.body.style.overflow = '';
-            if (lenis) lenis.start();
         }
 
         // CV Modal Controls
@@ -1299,7 +1534,6 @@
             cvModalContent.classList.remove('scale-95');
             cvModalContent.classList.add('scale-100');
             document.body.style.overflow = 'hidden';
-            if (lenis) lenis.stop();
         }
 
         function closeCvModal() {
@@ -1308,7 +1542,6 @@
             cvModalContent.classList.remove('scale-100');
             cvModalContent.classList.add('scale-95');
             document.body.style.overflow = '';
-            if (lenis) lenis.start();
         }
 
         function triggerDownloadCv() {
@@ -1405,11 +1638,12 @@
 
             if (mode !== 'direct') {
                 isWorkBusy = true;
-                setTimeout(() => { isWorkBusy = false; }, 260);
+                setTimeout(() => { isWorkBusy = false; }, 140);
             }
         }
 
         function applyWorkTransforms() {
+            const isDark = document.documentElement.classList.contains('dark');
             workCards.forEach((card, idx) => {
                 let offset = idx - currentWorkIndex;
                 while (offset > totalWorks / 2) offset -= totalWorks;
@@ -1419,28 +1653,34 @@
                     card.style.transform = `translate3d(-50%, -50%, 60px) rotateY(0deg) scale(1)`;
                     card.style.zIndex = 30;
                     card.style.opacity = '1';
-                    card.style.boxShadow = '0 20px 40px -10px rgba(0, 0, 0, 0.85), inset 0 1.5px 1px 0 rgba(255,255,255,0.4)';
+                    card.style.boxShadow = isDark
+                        ? '0 20px 40px -10px rgba(0, 0, 0, 0.85), inset 0 1.5px 1px 0 rgba(255,255,255,0.2)'
+                        : '0 18px 34px -8px rgba(43, 43, 41, 0.2), 0 0 0 1.5px #8C8A83, inset 0 1.5px 1px #FFFFFF';
                     card.style.pointerEvents = 'auto';
                 } else if (offset === 1) {
-                    card.style.transform = `translate3d(calc(-50% + 32%), -50%, -35px) rotateY(-20deg) scale(0.84)`;
+                    card.style.transform = `translate3d(calc(-50% + 34%), -50%, -25px) rotateY(-18deg) scale(1)`;
                     card.style.zIndex = 20;
-                    card.style.opacity = '0.72';
-                    card.style.boxShadow = '0 12px 24px -8px rgba(0, 0, 0, 0.6)';
+                    card.style.opacity = '0.78';
+                    card.style.boxShadow = isDark
+                        ? '0 12px 24px -8px rgba(0, 0, 0, 0.6)'
+                        : '0 10px 20px -6px rgba(43, 43, 41, 0.12)';
                     card.style.pointerEvents = 'auto';
                 } else if (offset === -1) {
-                    card.style.transform = `translate3d(calc(-50% - 32%), -50%, -35px) rotateY(20deg) scale(0.84)`;
+                    card.style.transform = `translate3d(calc(-50% - 34%), -50%, -25px) rotateY(18deg) scale(1)`;
                     card.style.zIndex = 20;
-                    card.style.opacity = '0.72';
-                    card.style.boxShadow = '0 12px 24px -8px rgba(0, 0, 0, 0.6)';
+                    card.style.opacity = '0.78';
+                    card.style.boxShadow = isDark
+                        ? '0 12px 24px -8px rgba(0, 0, 0, 0.6)'
+                        : '0 10px 20px -6px rgba(43, 43, 41, 0.12)';
                     card.style.pointerEvents = 'auto';
                 } else if (offset >= 2) {
-                    card.style.transform = `translate3d(calc(-50% + 46%), -50%, -85px) rotateY(-28deg) scale(0.70)`;
+                    card.style.transform = `translate3d(calc(-50% + 48%), -50%, -65px) rotateY(-24deg) scale(1)`;
                     card.style.zIndex = 10;
                     card.style.opacity = '0.18';
                     card.style.boxShadow = 'none';
                     card.style.pointerEvents = 'none';
                 } else {
-                    card.style.transform = `translate3d(calc(-50% - 46%), -50%, -85px) rotateY(28deg) scale(0.70)`;
+                    card.style.transform = `translate3d(calc(-50% - 48%), -50%, -65px) rotateY(24deg) scale(1)`;
                     card.style.zIndex = 10;
                     card.style.opacity = '0.18';
                     card.style.boxShadow = 'none';
@@ -1450,12 +1690,11 @@
 
             if (workDots) {
                 const dots = workDots.querySelectorAll('button');
-                const isLight = document.documentElement.classList.contains('light');
                 dots.forEach((dot, i) => {
                     if (i === currentWorkIndex) {
-                        dot.className = `h-1.5 w-5 rounded-full ${isLight ? 'bg-slate-900' : 'bg-white'} transition-all duration-200`;
+                        dot.className = `h-1.5 w-6 rounded-full ${isDark ? 'bg-[#F4F3EF]' : 'bg-[#2B2B29]'} transition-all duration-200`;
                     } else {
-                        dot.className = `h-1.5 w-1.5 rounded-full ${isLight ? 'bg-slate-300 hover:bg-slate-400' : 'bg-white/20 hover:bg-white/40'} transition-all duration-200`;
+                        dot.className = `h-1.5 w-1.5 rounded-full ${isDark ? 'bg-white/20 hover:bg-white/40' : 'bg-[#C9C6BE] hover:bg-[#A6A39B]'} transition-all duration-200`;
                     }
                 });
             }
@@ -1464,7 +1703,7 @@
         function updateWorkInfo() {
             if (!workInfoContainer) return;
             workInfoContainer.style.opacity = '0';
-            workInfoContainer.style.transform = 'translateY(6px)';
+            workInfoContainer.style.transform = 'translateY(4px)';
 
             setTimeout(() => {
                 const data = workData[currentWorkIndex];
@@ -1478,18 +1717,18 @@
                         workLink.setAttribute('aria-label', `Buka project ${data.title}`);
                     }
 
-                    const isLight = document.documentElement.classList.contains('light');
-                    const badgeClass = isLight 
-                        ? 'bg-slate-100 border-slate-300 text-slate-800' 
-                        : 'bg-white/5 border-white/15 text-slate-300';
+                    const isDark = document.documentElement.classList.contains('dark');
+                    const badgeClass = isDark 
+                        ? 'liquid-pill border-[#3C3F3C] text-[#F4F3EF]' 
+                        : 'liquid-pill';
 
                     workTags.innerHTML = data.tags.map(t => 
-                        `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono border liquid-pill ${badgeClass}">${t}</span>`
+                        `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono border ${badgeClass}">${t}</span>`
                     ).join('');
                 }
                 workInfoContainer.style.opacity = '1';
                 workInfoContainer.style.transform = 'translateY(0)';
-            }, 140);
+            }, 70);
         }
 
         workCards.forEach((card, idx) => {
@@ -1590,11 +1829,12 @@
 
             if (mode !== 'direct') {
                 isCertBusy = true;
-                setTimeout(() => { isCertBusy = false; }, 260);
+                setTimeout(() => { isCertBusy = false; }, 140);
             }
         }
 
         function applyCertTransforms() {
+            const isDark = document.documentElement.classList.contains('dark');
             certCards.forEach((card, idx) => {
                 let offset = idx - currentCertIndex;
                 while (offset > totalCerts / 2) offset -= totalCerts;
@@ -1604,28 +1844,34 @@
                     card.style.transform = `translate3d(-50%, -50%, 60px) rotateY(0deg) scale(1)`;
                     card.style.zIndex = 30;
                     card.style.opacity = '1';
-                    card.style.boxShadow = '0 20px 40px -10px rgba(0, 0, 0, 0.85), inset 0 1.5px 1px 0 rgba(255,255,255,0.4)';
+                    card.style.boxShadow = isDark
+                        ? '0 20px 40px -10px rgba(0, 0, 0, 0.85), inset 0 1.5px 1px 0 rgba(255,255,255,0.2)'
+                        : '0 18px 34px -8px rgba(43, 43, 41, 0.2), 0 0 0 1.5px #8C8A83, inset 0 1.5px 1px #FFFFFF';
                     card.style.pointerEvents = 'auto';
                 } else if (offset === 1) {
-                    card.style.transform = `translate3d(calc(-50% + 32%), -50%, -35px) rotateY(-20deg) scale(0.84)`;
+                    card.style.transform = `translate3d(calc(-50% + 34%), -50%, -25px) rotateY(-18deg) scale(1)`;
                     card.style.zIndex = 20;
-                    card.style.opacity = '0.72';
-                    card.style.boxShadow = '0 12px 24px -8px rgba(0, 0, 0, 0.6)';
+                    card.style.opacity = '0.78';
+                    card.style.boxShadow = isDark
+                        ? '0 12px 24px -8px rgba(0, 0, 0, 0.6)'
+                        : '0 10px 20px -6px rgba(43, 43, 41, 0.12)';
                     card.style.pointerEvents = 'auto';
                 } else if (offset === -1) {
-                    card.style.transform = `translate3d(calc(-50% - 32%), -50%, -35px) rotateY(20deg) scale(0.84)`;
+                    card.style.transform = `translate3d(calc(-50% - 34%), -50%, -25px) rotateY(18deg) scale(1)`;
                     card.style.zIndex = 20;
-                    card.style.opacity = '0.72';
-                    card.style.boxShadow = '0 12px 24px -8px rgba(0, 0, 0, 0.6)';
+                    card.style.opacity = '0.78';
+                    card.style.boxShadow = isDark
+                        ? '0 12px 24px -8px rgba(0, 0, 0, 0.6)'
+                        : '0 10px 20px -6px rgba(43, 43, 41, 0.12)';
                     card.style.pointerEvents = 'auto';
                 } else if (offset >= 2) {
-                    card.style.transform = `translate3d(calc(-50% + 46%), -50%, -85px) rotateY(-28deg) scale(0.70)`;
+                    card.style.transform = `translate3d(calc(-50% + 48%), -50%, -65px) rotateY(-24deg) scale(1)`;
                     card.style.zIndex = 10;
                     card.style.opacity = '0.18';
                     card.style.boxShadow = 'none';
                     card.style.pointerEvents = 'none';
                 } else {
-                    card.style.transform = `translate3d(calc(-50% - 46%), -50%, -85px) rotateY(28deg) scale(0.70)`;
+                    card.style.transform = `translate3d(calc(-50% - 48%), -50%, -65px) rotateY(24deg) scale(1)`;
                     card.style.zIndex = 10;
                     card.style.opacity = '0.18';
                     card.style.boxShadow = 'none';
@@ -1635,12 +1881,11 @@
 
             if (certDots) {
                 const dots = certDots.querySelectorAll('button');
-                const isLight = document.documentElement.classList.contains('light');
                 dots.forEach((dot, i) => {
                     if (i === currentCertIndex) {
-                        dot.className = `h-1.5 w-5 rounded-full ${isLight ? 'bg-slate-900' : 'bg-white'} transition-all duration-200`;
+                        dot.className = `h-1.5 w-6 rounded-full ${isDark ? 'bg-[#F4F3EF]' : 'bg-[#2B2B29]'} transition-all duration-200`;
                     } else {
-                        dot.className = `h-1.5 w-1.5 rounded-full ${isLight ? 'bg-slate-300 hover:bg-slate-400' : 'bg-white/20 hover:bg-white/40'} transition-all duration-200`;
+                        dot.className = `h-1.5 w-1.5 rounded-full ${isDark ? 'bg-white/20 hover:bg-white/40' : 'bg-[#C9C6BE] hover:bg-[#A6A39B]'} transition-all duration-200`;
                     }
                 });
             }
@@ -1649,7 +1894,7 @@
         function updateCertInfo() {
             if (!certInfoContainer) return;
             certInfoContainer.style.opacity = '0';
-            certInfoContainer.style.transform = 'translateY(6px)';
+            certInfoContainer.style.transform = 'translateY(4px)';
 
             setTimeout(() => {
                 const data = certData[currentCertIndex];
@@ -1658,18 +1903,18 @@
                     certTitle.textContent = data.title;
                     certDesc.textContent = data.desc;
 
-                    const isLight = document.documentElement.classList.contains('light');
-                    const badgeClass = isLight 
-                        ? 'bg-slate-100 border-slate-300 text-slate-800' 
-                        : 'bg-white/5 border-white/15 text-slate-300';
+                    const isDark = document.documentElement.classList.contains('dark');
+                    const badgeClass = isDark 
+                        ? 'liquid-pill border-[#3C3F3C] text-[#F4F3EF]' 
+                        : 'liquid-pill';
 
                     certTags.innerHTML = data.tags.map(t => 
-                        `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono border liquid-pill ${badgeClass}">${t}</span>`
+                        `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono border ${badgeClass}">${t}</span>`
                     ).join('');
                 }
                 certInfoContainer.style.opacity = '1';
                 certInfoContainer.style.transform = 'translateY(0)';
-            }, 140);
+            }, 70);
         }
 
         certCards.forEach((card, idx) => {
@@ -1740,8 +1985,8 @@
             });
 
             function renderCursor() {
-                ringX += (mouseX - ringX) * 0.2;
-                ringY += (mouseY - ringY) * 0.2;
+                ringX += (mouseX - ringX) * 0.35;
+                ringY += (mouseY - ringY) * 0.35;
                 ring.style.left = `${ringX}px`;
                 ring.style.top = `${ringY}px`;
                 requestAnimationFrame(renderCursor);
@@ -1757,169 +2002,6 @@
                 card.addEventListener('mouseenter', () => ring.classList.add('cursor-card'));
                 card.addEventListener('mouseleave', () => ring.classList.remove('cursor-card'));
             });
-        })();
-
-        // Interactive Celestial Constellation Network (Stars connecting when near & when hovering)
-        (function initConstellationNetwork() {
-            const canvas = document.getElementById('bgCanvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            if (!ctx) return;
-
-            let width, height;
-            let particles = [];
-            const mouse = { x: null, y: null, radius: 150 };
-
-            // Responsive high-DPI scaling for sharp star points
-            function resize() {
-                const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                width = window.innerWidth;
-                height = window.innerHeight;
-                canvas.width = width * dpr;
-                canvas.height = height * dpr;
-                canvas.style.width = width + 'px';
-                canvas.style.height = height + 'px';
-                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                createParticles();
-            }
-
-            class StarPoint {
-                constructor() {
-                    this.x = Math.random() * width;
-                    this.y = Math.random() * height;
-                    this.size = Math.random() * 1.4 + 0.8;
-                    this.vx = (Math.random() - 0.5) * 0.38;
-                    this.vy = (Math.random() - 0.5) * 0.38;
-                    this.baseAlpha = Math.random() * 0.35 + 0.25;
-                    this.twinkleSpeed = Math.random() * 0.015 + 0.005;
-                    this.twinklePhase = Math.random() * Math.PI * 2;
-                }
-
-                update() {
-                    this.x += this.vx;
-                    this.y += this.vy;
-
-                    // Smooth edge wrap-around
-                    if (this.x < 0) this.x = width;
-                    if (this.x > width) this.x = 0;
-                    if (this.y < 0) this.y = height;
-                    if (this.y > height) this.y = 0;
-
-                    // Subtle mouse gravity & illumination
-                    this.hoverAlpha = 0;
-                    if (mouse.x !== null && mouse.y !== null) {
-                        const dx = mouse.x - this.x;
-                        const dy = mouse.y - this.y;
-                        const dist = Math.hypot(dx, dy);
-
-                        if (dist < mouse.radius) {
-                            const factor = (mouse.radius - dist) / mouse.radius;
-                            this.x += (dx / dist) * factor * 0.45;
-                            this.y += (dy / dist) * factor * 0.45;
-                            this.hoverAlpha = factor * 0.5;
-                        }
-                    }
-                }
-
-                draw(rgb) {
-                    this.twinklePhase += this.twinkleSpeed;
-                    const twinkle = Math.sin(this.twinklePhase) * 0.12;
-                    const finalAlpha = Math.min(1, Math.max(0.08, this.baseAlpha + twinkle + this.hoverAlpha));
-
-                    ctx.beginPath();
-                    ctx.arc(this.x, this.y, this.size + (this.hoverAlpha > 0 ? 0.4 : 0), 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(${rgb}, ${finalAlpha})`;
-                    ctx.fill();
-                }
-            }
-
-            function createParticles() {
-                particles = [];
-                // Optimal density based on screen area (balanced for smooth 60/120 FPS)
-                const count = Math.min(Math.max(Math.floor((width * height) / 14000), 32), 75);
-                for (let i = 0; i < count; i++) {
-                    particles.push(new StarPoint());
-                }
-            }
-
-            function connectNetwork(rgb) {
-                const maxStarDist = 110;
-                const starDistSq = maxStarDist * maxStarDist;
-
-                // 1. Connect nearby star pairs
-                for (let i = 0; i < particles.length; i++) {
-                    const p1 = particles[i];
-                    for (let j = i + 1; j < particles.length; j++) {
-                        const p2 = particles[j];
-                        const dx = p1.x - p2.x;
-                        const dy = p1.y - p2.y;
-                        const distSq = dx * dx + dy * dy;
-
-                        if (distSq < starDistSq) {
-                            const dist = Math.sqrt(distSq);
-                            const lineAlpha = (1 - dist / maxStarDist) * 0.12;
-                            ctx.beginPath();
-                            ctx.strokeStyle = `rgba(${rgb}, ${lineAlpha})`;
-                            ctx.lineWidth = 0.65;
-                            ctx.moveTo(p1.x, p1.y);
-                            ctx.lineTo(p2.x, p2.y);
-                            ctx.stroke();
-                        }
-                    }
-
-                    // 2. Connect stars to cursor when mouse points near them
-                    if (mouse.x !== null && mouse.y !== null) {
-                        const dx = mouse.x - p1.x;
-                        const dy = mouse.y - p1.y;
-                        const mouseDist = Math.hypot(dx, dy);
-
-                        if (mouseDist < mouse.radius) {
-                            const lineAlpha = (1 - mouseDist / mouse.radius) * 0.28;
-                            ctx.beginPath();
-                            ctx.strokeStyle = `rgba(${rgb}, ${lineAlpha})`;
-                            ctx.lineWidth = 0.85;
-                            ctx.moveTo(mouse.x, mouse.y);
-                            ctx.lineTo(p1.x, p1.y);
-                            ctx.stroke();
-                        }
-                    }
-                }
-            }
-
-            // Theme sync for background constellation
-            let currentRGB = document.documentElement.classList.contains('light') ? '15, 23, 42' : '255, 255, 255';
-            updateThreeTheme = function(isLight) {
-                currentRGB = isLight ? '15, 23, 42' : '255, 255, 255';
-            };
-
-            // Mouse tracking
-            window.addEventListener('mousemove', (e) => {
-                mouse.x = e.clientX;
-                mouse.y = e.clientY;
-            }, { passive: true });
-
-            window.addEventListener('mouseleave', () => {
-                mouse.x = null;
-                mouse.y = null;
-            });
-
-            window.addEventListener('resize', resize);
-            resize();
-
-            // Smooth animation render loop
-            function render() {
-                ctx.clearRect(0, 0, width, height);
-
-                for (let i = 0; i < particles.length; i++) {
-                    particles[i].update();
-                    particles[i].draw(currentRGB);
-                }
-
-                connectNetwork(currentRGB);
-                requestAnimationFrame(render);
-            }
-
-            render();
         })();
     </script>
 </body>
